@@ -23,11 +23,11 @@ We don't actually necessarily need to use any of these matrices or variables in 
 
 Before proceeding with my example the last feature to mention is the option to push to the CB rather than reading from the buffer. This may need to be used with memcpy since we would be uploading from cpu to gpu. I don't have a use case for it so I couldn't test it. Presumably you could do things like make your own timer but I don't see any reason why I would want to write to the CB when ReShade has other options for storing and accessing data 
  
-I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time I quickly found the appropriate shaders. In fact I was even aware that I needed a value stored in element index 33 (accessed in 3dmigoto mods with the line "store = $health, ps-cb0, 33") which does correspond to 132/4, the correct value for the offset where I found it divided by the 4 bit stride used in the CB. 
+I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time (accessed in 3dmigoto mods with the line `store = $health, ps-cb0, 33`) I quickly found the appropriate shaders at offset 128 or 0x084 by stride 0x04
 
-![Screenshot 2024-06-29 183216](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/a49dd553-caca-4660-b6fa-32bd5c622ca6)
+![Screenshot 2024-06-29 183216](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/5dc2229f-e62c-4252-8e92-63e317f9b69a)
 
-![Screenshot 2024-06-29 183204](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/422d8f4f-22c5-4276-89a8-d5a973900ef4)
+
 
 You will likely not find it as easy to get useful data unless you know what you're looking for ahead of time. An addon that should be helpful is renodx. I am still exploring its usage myself but it allows for live disassembly of shaders using the 3dmigoto HLSL decompiler, while outputting shader names in the same format as ReShade. Note that if using renodx with certain games including the one in this example you should remove any dumped shaders from the game folder on startup as it can cause the game to fail to verify some data.
 
