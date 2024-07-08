@@ -23,7 +23,7 @@ We don't actually necessarily need to use any of these matrices or variables in 
 
 Before proceeding with my example the last feature to mention is the option to push to the CB rather than reading from the buffer. This may need to be used with memcpy since we would be uploading from cpu to gpu. I don't have a use case for it so I couldn't test it. Presumably you could do things like make your own timer but I don't see any reason why I would want to write to the CB when ReShade has other options for storing and accessing data 
  
-I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time (accessed in 3dmigoto mods with the line `store = $health, ps-cb0, 33`) I quickly found the appropriate shaders at offset 128 or 0x084 by stride 0x04
+I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time (accessed in 3dmigoto mods with the line `store = $health, ps-cb0, 33`) I quickly found the appropriate shaders at offset 132 or 0x084
 
 ![Screenshot 2024-06-29 183216](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/5dc2229f-e62c-4252-8e92-63e317f9b69a)
 
@@ -90,9 +90,7 @@ https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/3e70c4e7
 
 And see that it does appropriately cease the effect in menus whereas previous attempt were often laggy or failed to clear the value. You will likely need to add similar logical steps to handle whatever CB data you decide to use.
 
-
 https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/4d79a9c5-fbce-4f7f-a35a-c6c29424694b
-
 
 And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions. Most challenges here will be game specific anyway, but I think this should be helpful for providing a concrete and intuitively visualized example of how to use the feature. 
 
