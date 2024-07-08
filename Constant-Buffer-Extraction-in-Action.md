@@ -86,11 +86,16 @@ if (uint(Timer) % 2 == 0) fStrength = 0;
 ```
 Here you can see it in action
 
-https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/3e70c4e7-5ed3-44a0-9145-0c9a8fbc3106
+
+
+https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/d37d0500-4bc9-4f02-8894-fc310a1ff898
+
 
 And see that it does appropriately cease the effect in menus whereas previous attempt were often laggy or failed to clear the value. You will likely need to add similar logical steps to handle whatever CB data you decide to use.
 
-https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/4d79a9c5-fbce-4f7f-a35a-c6c29424694b
+
+https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/578054a7-d402-4646-a1a3-d1c20fa294fb
+
 
 And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions. Most challenges here will be game specific anyway, but I think this should be helpful for providing a concrete and intuitively visualized example of how to use the feature. 
 
