@@ -100,3 +100,6 @@ https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/578054a7
 And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions. Most challenges here will be game specific anyway, but I think this should be helpful for providing a concrete and intuitively visualized example of how to use the feature. 
 
 
+- Written by lobotomyx (github.com/elbadcode)
+- ReShade by Crosire, ReShade Effect Shader Toggler by 4lex4nder, ReShade Shader Toggler by FransBouma
+
