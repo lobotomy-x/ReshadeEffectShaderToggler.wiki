@@ -23,7 +23,7 @@ We don't actually necessarily need to use any of these matrices or variables in 
 
 Before proceeding with my example the last feature to mention is the option to push to the CB rather than reading from the buffer. This may need to be used with memcpy since we would be uploading from cpu to gpu. I don't have a use case for it so I couldn't test it. Presumably you could do things like make your own timer but I don't see any reason why I would want to write to the CB when ReShade has other options for storing and accessing data 
  
- I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time I quickly found the appropriate shaders. In fact I was even aware that I needed a value stored in element index 33 (accessed in 3dmigoto mods with the line "store = $health, ps-cb0, 33") which does correspond to 132/4, the correct value for the offset where I found it divided by the 4 bit stride used in the CB. 
+I will be looking at constant buffer readings in a certain anime game running on D3D11. This game happens to store the computed value of the healthbar as a float in a constant buffer. Knowing this ahead of time I quickly found the appropriate shaders. In fact I was even aware that I needed a value stored in element index 33 (accessed in 3dmigoto mods with the line "store = $health, ps-cb0, 33") which does correspond to 132/4, the correct value for the offset where I found it divided by the 4 bit stride used in the CB. 
 
 ![Screenshot 2024-06-29 183216](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/a49dd553-caca-4660-b6fa-32bd5c622ca6)
 
@@ -42,44 +42,48 @@ To use this reading in a shader we need to add variable bindings. I decided to u
 ![Screenshot 2024-07-01 043840](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/acd6b354-884d-4d37-978a-fabdbad2cf0f)
 
 These bindings can be accessed by assigning them to uniforms with the "source" annotation provided in ReShade's fx language. For example here is a "ViewMatrix" variable which produces a 4x4 array: 
-
-`uniform float4x4 ViewMatrix < source = "ViewMatrix"; >;`
-
+```
+uniform float4x4 ViewMatrix < source = "ViewMatrix"; >;
+```
 Its important to note once again that these bindings do not actually have any data associated with their names. Its just for your own reference. As an aside I found that texture copy has the same sort of thing going on with the option to input a semantic that doesn't actually actual query or filter by semantic.
 
 Back to the "viewmatrix", components can be read like so:
-
-`float x = ViewMatrix[0][0]`
-
+```
+float x = ViewMatrix[0][0]
+```
 To get my previous health value I set a PrevViewMatrix binding to 0x084 and used `PrevViewMatrix[0][0]`. If you've used arrays in any C derivative language you should understand where to go from here but please refer to the HLSL docs for more specific info and consider that REST presents and reads data in a column-major format but some games may store data in row-major format instead.
 
 I got the other variables in my shader with the following lines: 
-
-`uniform float Health < source = "Near"; >;`
-`uniform float Timer < source = "Timer";>;`
-
+```
+uniform float Health < source = "Near"; >;
+uniform float Timer < source = "Timer"; >;
+```
 Next I made a new technique rendering on the PostProcessVS shader with a single custom pixel pass. I grabbed the input color and set up a lerp between the original color and a red tinted color. Although optimization here is not really a major concern I chose to reduce usage of ternary operators and conditionals using an arithmetic approach (this honestly might compile to longer bytecode than using a conditional but it feels cooler, let me cook):
 
-`float when_lt(float x, float y) {`
-    `return max(sign(y - x), 0.0f);`
-`}`
+```
+float when_lt(float x, float y) {
+     return max(sign(y - x), 0.0f);
+ } 
+```
 
 I used the following code to apply the red tint with a small degree of inverse scaling when below a threshold number. I chose 0.53 because that's the damage my most damaged character was at when I was writing this guide. Realistically you would put this to 0.15 or 0.2 if you actually wanted this feature:
 
-`color.r = when_lt(Health, 0.53f) *( 8.0f - Health);`
-`float fStrength = when_lt(Health, 0.53f) * (0.8f - Health);`
+```
+color.r = when_lt(Health, 0.53f) *( 8.0f - Health);
+float fStrength = when_lt(Health, 0.53f) * (0.8f - Health);
+```
 
 Damage was handled by the following code. I doubled don with the arithmetic decision making by multiplying the added saturation by another when_lt which would evaluate to 0 when false thus working the same as an if statement. If we were trying to optimize, the previous if statement would still be fine since it returns early and does not start a branch:
-
-`float Damage = PrevViewMatrix[0][0] - Health;`
-`if (Damage >= 0.4f) return input;`
-`else _saturation += 0.2f * when_lt(0.1f, Damage)
-
+```
+float Damage = PrevViewMatrix[0][0] - Health;
+if (Damage >= 0.4f) return input;
+else _saturation += 0.2f * when_lt(0.1f, Damage)
+```
 
 As previously mentioned I setup a Timer solely for examples sake, and this setup worked perfectly as expected, disabling the tint periodically when at low health while not doing anything above threshold
-
-`if (uint(Timer) % 2 == 0) aStrength = 0; `
-
+```
+if (uint(Timer) % 2 == 0) fStrength = 0;
+```
 Here you can see it in action
 
 https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/3e70c4e7-5ed3-44a0-9145-0c9a8fbc3106
@@ -87,7 +91,9 @@ https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/3e70c4e7
 And see that it does appropriately cease the effect in menus whereas previous attempt were often laggy or failed to clear the value. You will likely need to add similar logical steps to handle whatever CB data you decide to use.
 
 
+https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/4d79a9c5-fbce-4f7f-a35a-c6c29424694b
 
-And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions, and a lot of info here is gonna be game specific, but I think this should be helpful for providing a concrete and intuitively visualized example.
+
+And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions. Most challenges here will be game specific anyway, but I think this should be helpful for providing a concrete and intuitively visualized example of how to use the feature. 
 
 
