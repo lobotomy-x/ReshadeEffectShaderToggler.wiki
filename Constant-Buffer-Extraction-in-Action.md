@@ -1,4 +1,6 @@
-I had difficulty understanding how to use the constant buffer extraction feature at first and I'm still no expert but I made a pretty clear working sample and thought this would be worth making. I am missing a fair amount of info, most of which is likely able to be inferred given sufficient knowledge of your graphics API.
+# Constant Buffer Extraction with ReShade Effect Shader Toggler
+
+ReShade Effect Shader Toggler (REST) offers several features for analyzing and responding to game data, the most unintuitive of which being Constant Buffer extraction. I had difficulty understanding how to use this feature at first and while I'm still no expert, I was able to create a clear working sample that demonstrates its usage. This is not a comprehensive guide on the constant buffer itself but you can fill in the remaining info by studying your graphics API of choice. If you have additional information or any corrections please feel free to raise an issue or fork the repo and directly edit.
 
 REST reads game shaders and lists them in descending order as they occurred over the sample duration, measured in frames that can be specified in the addon options. The initial value will likely be sufficient for things like UI but consider using a longer duration if searching deeper for game information. The primary use case is to control when and where to apply ReShade effects but it can also copy render targets from the game to textures and extract constant buffer. In fact you can do all 3 in a single group though this is probably not wise due to performance concerns. 
 
@@ -100,6 +102,6 @@ https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/578054a7
 And that's about all I have for now. Hopefully you learned something useful. I've been doing graphics programming for less than a year (directx for only a few months) so I'm no expert and likely won't be able to answer any questions. Most challenges here will be game specific anyway, but I think this should be helpful for providing a concrete and intuitively visualized example of how to use the feature. 
 
 
-- Written by lobotomyx (github.com/elbadcode)
-- ReShade by Crosire, ReShade Effect Shader Toggler by 4lex4nder, ReShade Shader Toggler by FransBouma
+\- Written by lobotomyx (github.com/elbadcode) 
+\- ReShade by Crosire, ReShade Effect Shader Toggler by 4lex4nder, ReShade Shader Toggler by FransBouma
 
