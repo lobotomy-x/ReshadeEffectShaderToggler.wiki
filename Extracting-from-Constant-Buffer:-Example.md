@@ -1,8 +1,9 @@
 I had difficulty understanding how to use the constant buffer extraction feature at first and I'm still no expert but I made a pretty clear working sample and thought this would be worth making. I am missing a fair amount of info, most of which is likely able to be inferred given sufficient knowledge of your graphics API.
 
-![image](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/1f1d4f27-1fc5-4733-a533-0a382aaa6828)
-
 REST reads game shaders and lists them in descending order as they occurred over the sample duration, measured in frames that can be specified in the addon options. The initial value will likely be sufficient for things like UI but consider using a longer duration if searching deeper for game information. The primary use case is to control when and where to apply ReShade effects but it can also copy render targets from the game to textures and extract constant buffer. In fact you can do all 3 in a single group though this is probably not wise due to performance concerns. 
+
+![Screenshot 2024-06-29 183216](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/15378cb2-a3d9-4521-91a6-f45298f83bb7)
+
 
 Continuing with the options, Resource Shim allows for filtering only srgb resources which maybe necessary in some games. If you know you need srgb only perhaps this might serve as an optimization but the safer option is to leave it at none. There is also an option for FF14 that seems to rely on datamined game information to enable and perhaps hasten resource collection. If you have similar info consider forking and rebuilding the addon to utilize it. For the rest of us just leave it at none and move on.    
 
