@@ -34,7 +34,7 @@ For those not keen on quick maths I can confirm for you that 18657 / 23111 does 
 
 ![Screenshot 2024-06-29 183204](https://github.com/elbadcode/ReshadeEffectShaderToggler/assets/10409982/6f8b0066-19d5-4d1b-b61b-00356402ae81)
 
-You will likely not find it as easy to get useful data unless you know what you're looking for ahead of time. An addon that should be helpful is [renodx](https://github.com/clshortfuse/renodx). I am still exploring its usage myself but it allows for live disassembly of shaders using the [3dmigoto HLSL decompiler](https://github.com/bo3b/3Dmigoto), while outputting shader names in the same format as ReShade. Note that if using renodx with certain games including the one in this example you should remove any dumped shaders from the game folder on startup as it can cause the game to fail to verify some data.
+You will likely not find it as easy to get useful data unless you know what you're looking for ahead of time. An addon that could be helpful is [renodx](https://github.com/clshortfuse/renodx) which is able to sometimes get internal names for shaders and shader resources by reflection and can decompile the assembly in-game. There is no buffer view currently but you can see where the cbs are actually assembled or accessed in game shaders and potentially identify associated resources.
 
 Back to our example, the health storage can be found in the first vertex shader and on occasion in multiple early pixel shaders, though I settled on binding one from each stage and setting the CB stage to pixel. It appears that even if you select a vertex shader from the list, setting the CB stage to pixel will find the corresponding pixel shaders and vice versa but I don't have full clarity on this yet. 
 
